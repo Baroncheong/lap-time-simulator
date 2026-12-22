@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lap time simulator</title>
+<meta name="description" content="An interactive racing lap time simulator. Pick a Grand Prix circuit, change power, drag, downforce, grip or mass, and compare the simulated speed trace with a real 2024 or 2025 qualifying lap. Shows a red panel with a track map and two moving cars, speed and time-gap charts, validation errors and an explanation of the point-mass method.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161719);--ink:light-dark(#17181a,#f1f1ef);--mute:light-dark(#5c6066,#a9adb3);--line:light-dark(#d9dbde,#383b40);--red:light-dark(#cf1b1b,#f0564e);--field:light-dark(#cf1b1b,#a51414);--panel:light-dark(#f3f3f2,#202225)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:23px}
+p{margin:.6em 0;max-width:68ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.hero{background:var(--field);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;align-items:center}
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+label{font-size:15px;font-weight:500}
+select,button{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:4px;padding:0 14px;cursor:pointer}
+.hero select{display:block;margin-top:4px;background:#fff;color:#17181a;border:0;max-width:100%}
+.hero button{background:#17181a;color:#fff;border:0;align-self:end}
+button.plain{background:none;border:1px solid var(--mute);color:var(--ink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 30px;margin-top:10px}
+.num{font-size:clamp(32px,3.4vw,46px);font-weight:700;font-variant-numeric:tabular-nums;display:block}
+.nums span{font-size:15px}
+#map{width:100%;height:clamp(240px,38vw,420px);display:block}
+svg text{font:14px Barlow,sans-serif;fill:var(--mute)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0;font-size:15px}
+.key i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.chart{width:100%;display:block;touch-action:pan-y}
+#read{min-height:26px;font-size:15px;font-variant-numeric:tabular-nums}
+.sl{margin:0 0 14px}.sl div{display:flex;justify-content:space-between;font-size:15px}
+input[type=range]{width:100%;height:32px;accent-color:var(--red);margin:0}
+.panel{background:var(--panel)}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:24px}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:15px;height:28px}
+.track{position:relative;height:14px;background:linear-gradient(var(--mute),var(--mute)) 50%/1px 100% no-repeat}
+.track b{position:absolute;top:0;height:14px;background:var(--red)}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.big{display:flex;flex-wrap:wrap;gap:10px 48px;margin-top:20px}.big div{max-width:25ch;font-size:15px}.big .num{color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:22px}
+.eq{font:500 16px/1.5 ui-monospace,Menlo,monospace;background:var(--panel);padding:8px 12px;overflow-x:auto;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}summary{cursor:pointer;min-height:44px;font-weight:600;padding-top:10px}
+small{font-size:14px;color:var(--mute)}.hero small{color:#fff}
+@media(max-width:860px){.lab,.steps,.bars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.nums{gap:6px 20px}}
+</style></head><body>
+<header class="band hero"><div class="in top">
+<div><h1>Lap time simulator</h1>
+<p>A physics model of a Formula 1 car against the fastest real qualifying lap.</p>
+<div class="pick"><label>Circuit and lap<select id="lap"></select></label><button id="play">Play the lap</button></div>
+<div class="nums"><div><b class="num" id="tsim">–</b><span>Simulated</span></div><div><b class="num" id="treal">–</b><span id="who">Real lap</span></div><div><b class="num" id="tdiff">–</b><span>Difference</span></div></div>
+<p><small id="blind">Loading lap data…</small></p></div>
+<svg id="map" role="img" aria-label="Track map with the real and simulated car"></svg>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="chead">Speed around the lap</h2>
+<div class="lab"><div>
+<div class="key"><span><i style="color:var(--ink)"></i>Real car</span><span><i style="color:var(--red)"></i>Simulated car</span></div>
+<svg id="speed" class="chart" style="height:320px" role="img" aria-label="Speed against distance, real and simulated"></svg>
+<div id="read" aria-live="off">Move along the chart to compare speeds.</div>
+<h3 style="margin-top:18px">Where time is gained and lost</h3>
+<svg id="gap" class="chart" style="height:170px" role="img" aria-label="Time gap against distance"></svg>
+<small>Above zero, the simulated car is behind the real one. The real trace is scaled so its total equals the official lap time.</small>
+</div><form id="ctl" onsubmit="return false"><h3 style="margin-bottom:12px">Change the car</h3><div id="sliders"></div>
+<p id="effect" style="min-height:3em"></p><p><small>Downforce and drag move separately here. On a real car, a bigger wing raises both.</small></p><button type="button" class="plain" id="reset">Reset the car</button></form></div>
+</div></section>
+
+<section class="band panel"><div class="in"><h2>How close it gets on laps it never saw</h2>
+<div class="big" id="big"></div><div class="bars" id="bars"></div>
+<p><small>Lap time error. Right of the line, the simulation is too slow. 2024: each circuit is predicted by a car calibrated on the other ten. 2025: predicted by the 2024 car. An early version was also checked on the 2025 laps, so treat 2024 as the stricter test.</small></p>
+<details><summary>Show the numbers as a table</summary><div class="scroll"><table id="tab"></table></div></details>
+</div></section>
+
+<section class="band"><div class="in"><h2>How it works</h2>
+<p>The car is a single point that follows a fixed racing line. Every number about the car is read off real telemetry before a lap is simulated.</p>
+<div class="steps" id="steps"></div></div></section>
+
+<section class="band hero"><div class="in"><h2>What it gets wrong</h2><div class="steps">
+<div><h3>Banked corners</h3><p>Zandvoort is 3.2 % too slow in 2025. The likely cause is its banked corners, which press the car into the track and add grip. The model treats every corner as flat.</p></div>
+<div><h3>The racing line</h3><p>The line has the least curvature, not the least time. Drivers brake later and open up corner exits, so some fast corners probably come out too slow for that reason. The fitted downforce (<span id="cla"></span> m²) partly makes up for this, so read it as an effective value.</p></div>
+<div><h3>One car for every circuit</h3><p>Teams fit small wings at Monza and large ones at Budapest. The straights show it: a drag area of 0.98 m² against 1.47 m². The model uses the average.</p></div>
+<div><h3>Repeat circuits</h3><p>If last year’s lap is known, repeating it is a better guess: 1.1 % average error on the 11 circuits raced in both years. The model earns its place on new circuits and on “what if” questions.</p></div>
+</div></div></section>
+
+<footer class="band"><div class="in"><small>
+Telemetry: Formula 1 live timing collected with FastF1, from the TracingInsights <a href="https://github.com/TracingInsights/2024">2024</a> and <a href="https://github.com/TracingInsights/2025">2025</a> archives. Racing lines: <a href="https://github.com/TUMFTM/racetrack-database">TUM racetrack database</a> (LGPL-3.0). Tyre load sensitivity and rolling resistance: <a href="https://github.com/TUMFTM/laptime-simulation">TUM lap time simulation</a>. Wet sessions are left out, and so are Melbourne, Barcelona and Abu Dhabi, whose layouts changed after the lines were surveyed. Independent student project, not associated with Formula 1 or the FIA.</small></div></footer>
+
+<script src="sim.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const NAMES={Sakhir:'Bahrain',Suzuka:'Suzuka',Shanghai:'Shanghai',Montreal:'Montreal',Spielberg:'Spielberg',Silverstone:'Silverstone',Budapest:'Budapest',Zandvoort:'Zandvoort',Monza:'Monza',Austin:'Austin',MexicoCity:'Mexico City',Spa:'Spa',SaoPaulo:'São Paulo'};
+const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(3).padStart(6,'0'),sign=(x,d)=>(x<0?'−':'+')+Math.abs(x).toFixed(d);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const SL=[['power','Power','kW',1e3,0,.8,1.2],['cda','Drag area','m²',1,2,.7,1.3],['cla','Downforce area','m²',1,1,.6,1.4],['mu','Tyre grip','',1,2,.85,1.15],['mass','Mass','kg',1,0,.9,1.15],['drs','DRS drag cut','%',.01,0,0,1.6]];
+const FIX={c_roll:.03,load_sens:.027};
+let D,L,T,car={},base,sim,real,gap,X=null,raf=0;
+const std=()=>({...FIX,...D.car,mass:L.mass});
+const cum=v=>{const t=[0];for(let i=0;i<v.length;i++)t.push(t[i]+2*T.ds/(v[i]+v[(i+1)%v.length]));return t};
+function choose(i){stop();L=D.laps[i];T={ds:L.ds,kappa:L.kappa,slope:L.slope,drs:[...L.drs].map(Number)};
+ real=L.v.map(x=>x/3.6);real.t=cum(real);const f=L.time/real.t.at(-1);real.t=real.t.map(x=>x*f);
+ base=simulate(T,std(),L.rho).time;
+ $('treal').textContent=clock(L.time);$('who').textContent=`Real, ${L.driver} ${L.year}`;
+ $('blind').textContent=`Blind test: ${sign(L.blind,1)} % before this lap was used for calibration.`;
+ if(L.year===2025)$('blind').textContent=`Blind test: ${sign(L.blind,1)} %. No 2025 lap was used for calibration.`;
+ run()}
+function run(){const c={...std(),...car};sim=simulate(T,c,L.rho);sim.t=cum(sim.v);gap=sim.t.map((t,i)=>t-real.t[i]);
+ const d=sim.time-L.time;$('tsim').textContent=clock(sim.time);$('tdiff').textContent=sign(d,2)+' s';
+ for(const[k,,u,s,p]of SL){const o=$('o-'+k);o.textContent=(c[k]/s).toFixed(p)+(u?' '+u:'');$('s-'+k).value=c[k]}
+ const e=sim.time-base;$('effect').textContent=Object.keys(car).length?`Your changes make this lap ${Math.abs(e).toFixed(2)} s ${e<0?'faster':'slower'} than the calibrated car.`:'Move a slider to see what it is worth in seconds.';
+ draw()}
+function frame(svg,y0,y1,ticks,unit){svg.replaceChildren();const w=svg.clientWidth,h=svg.clientHeight,l=44,b=24,t=10,n=L.v.length,len=n*L.ds;
+ const x=i=>l+(w-l-6)*i/n,y=v=>t+(h-t-b)*(1-(v-y0)/(y1-y0));
+ for(const k of ticks){el('line',{x1:l,x2:w-6,y1:y(k),y2:y(k),stroke:'var(--line)'},svg);el('text',{x:l-7,y:y(k)+5,'text-anchor':'end'},svg).textContent=String(k).replace('-','−')}
+ const st=w<520?2000:1000;for(let m=0;m<len;m+=st){const q=x(m/L.ds);el('text',{x:q,y:h-5,'text-anchor':m?'middle':'start'},svg).textContent=m/1000+(m?'':' km')}
+ el('text',{x:w-6,y:t+15,'text-anchor':'end'},svg).textContent=unit;return{x,y,n}}
+const path=(a,x,y)=>'M'+a.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L');
+const line=(s,d,c)=>el('path',{d,fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round'},s);
+let F,P;
+function draw(){if(!L)return;const s=$('speed'),g=$('gap');F=frame(s,50,400,[100,200,300],'km/h');
+ line(s,path(L.v,F.x,F.y),'var(--ink)');line(s,path([...sim.v].map(v=>v*3.6),F.x,F.y),'var(--red)');
+ const lo=Math.min(0,...gap),hi=Math.max(0,...gap),r=Math.max(hi-lo,.5),st=[.25,.5,1,2,5,10].find(k=>r/k<=4)||20,k=[];
+ for(let q=Math.floor(lo/st);q<=Math.ceil(hi/st);q++)k.push(q*st);
+ const E=frame(g,k[0],k.at(-1),k,'seconds');line(g,path(gap,E.x,E.y),'var(--red)');
+ for(const[q,G]of[[s,F],[g,E]])q.cur=el('line',{y1:8,y2:q.clientHeight-22,stroke:'var(--mute)','stroke-dasharray':'3 3',visibility:'hidden'},q);
+ map();cursor(X)}
+function map(){const m=$('map');m.replaceChildren();const w=m.clientWidth,h=m.clientHeight,xs=L.xy.map(p=>p[0]),ys=L.xy.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min((w-36)/(x1-x0),(h-36)/(y1-y0));
+ P=i=>{const f=(i/3)%xs.length,a=Math.floor(f),b=(a+1)%xs.length,u=f-a,X=xs[a]+(xs[b]-xs[a])*u,Y=ys[a]+(ys[b]-ys[a])*u;return[(w-k*(x1-x0))/2+k*(X-x0),(h+k*(y1-y0))/2-k*(Y-y0)]};
+ const d='M'+xs.map((_,i)=>P(i*3).map(q=>q.toFixed(1)).join(' ')).join('L')+'Z';
+ el('path',{d,fill:'none',stroke:'#fff','stroke-width':9,'stroke-linejoin':'round'},m);el('path',{d,fill:'none',stroke:'#17181a','stroke-width':5,'stroke-linejoin':'round'},m);
+ const[a,b]=P(0),[c,e]=P(3),q=Math.hypot(c-a,e-b),nx=-(e-b)/q*11,ny=(c-a)/q*11;el('line',{x1:a-nx,y1:b-ny,x2:a+nx,y2:b+ny,stroke:'#fff','stroke-width':4},m);
+ m.r=dot(m,'#fff','Real');m.s=dot(m,'#ffc4bd','Sim');place(X||0,X||0)}
+function dot(m,c,t){const g=el('g',{},m);el('circle',{r:8,fill:c,stroke:'#17181a','stroke-width':2.5},g);el('text',{x:13,y:t==='Sim'?18:-7,style:'fill:#fff;font-weight:600'},g).textContent=t;return g}
+const place=(r,s)=>{const m=$('map');m.r.setAttribute('transform',`translate(${P(r)})`);m.s.setAttribute('transform',`translate(${P(s)})`)};
+function cursor(i){for(const q of[$('speed'),$('gap')]){q.cur.setAttribute('visibility',i==null?'hidden':'visible');if(i!=null){q.cur.setAttribute('x1',F.x(i));q.cur.setAttribute('x2',F.x(i))}}
+ if(i==null)return;$('read').textContent=`At ${(i*L.ds/1000).toFixed(2)} km: real ${L.v[i]} km/h, simulated ${(sim.v[i]*3.6).toFixed(0)} km/h, gap ${sign(gap[i],2)} s`;}
+for(const q of[$('speed'),$('gap')])for(const e of['pointermove','pointerdown'])q.addEventListener(e,ev=>{if(!F)return;stop();const r=q.getBoundingClientRect();X=Math.max(0,Math.min(F.n-1,Math.round((ev.clientX-r.left-44)/(r.width-50)*F.n)));cursor(X);place(X,X)});
+const at=(t,q)=>{let a=0,b=t.length-1;if(q>=t[b])return b;while(b-a>1){const m=(a+b)>>1;t[m]<=q?a=m:b=m}return a+(q-t[a])/(t[b]-t[a])};
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent='Play the lap'}
+$('play').onclick=()=>{if(!L)return;if(raf)return stop();$('play').textContent='Stop';const t0=performance.now(),n=L.v.length;
+ const go=now=>{const t=(now-t0)/1000*6,r=at(real.t,t),s=at(sim.t,t);place(Math.min(r,n-.01),Math.min(s,n-.01));X=Math.min(n-1,Math.floor(r));cursor(X);if(r>=n&&s>=n)return stop();raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+$('reset').onclick=()=>{car={};run()};
+const ro=new ResizeObserver(draw);
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('validation.json').then(r=>r.json())]).then(([d,V])=>{D=d;const c=D.car;
+ $('sliders').innerHTML=SL.map(([k,n,,,,a,b])=>{const v=k==='mass'?808:c[k];return`<div class="sl"><div><label for="s-${k}">${n}</label><output id="o-${k}"></output></div><input type="range" id="s-${k}" min="${v*a}" max="${v*b}" step="any"></div>`}).join('');
+ for(const[k]of SL)$('s-'+k).oninput=e=>{stop();car[k]=+e.target.value;run()};
+ const O=D.laps.map((l,i)=>[l,i]);$('lap').innerHTML=[2025,2024].map(y=>`<optgroup label="${y}">`+O.filter(o=>o[0].year===y).map(([l,i])=>`<option value="${i}">${NAMES[l.circuit]} ${y}</option>`).join('')+'</optgroup>').join('');
+ const s=D.laps.findIndex(l=>l.circuit==='Silverstone'&&l.year===2025);$('lap').value=s;$('lap').onchange=e=>{X=null;choose(+e.target.value)};
+ $('cla').textContent=c.cla.toFixed(1);
+ $('big').innerHTML=[[V.left_out_summary.mean_abs,'average error on 11 circuits in 2024, each left out of calibration'],[V.test_2025_summary.mean_abs,'average error on 13 laps in 2025'],[V.baseline_summary.mean_abs,'average error without physics: circuit length divided by the average speed elsewhere']].map(([n,t])=>`<div><b class="num">${n.toFixed(1)} %</b>${t}</div>`).join('');
+ $('bars').innerHTML=[['2024, circuit left out',V.left_out],['2025, next season',V.test_2025]].map(([h,R])=>`<div><h3>${h}</h3>`+[...R].sort((a,b)=>a.error_pct-b.error_pct).map(r=>{const e=r.error_pct,w=Math.abs(e)*12;return`<div class="row" title="Real ${clock(r.real)}, simulated ${clock(r.sim)}"><span>${NAMES[r.circuit]}</span><span class="track"><b style="width:${w}%;${e<0?'right':'left'}:50%"></b></span><span>${sign(e,1)} %</span></div>`}).join('')+'</div>').join('');
+ $('tab').innerHTML='<thead><tr><th>Lap</th><th>Driver</th><th>Real</th><th>Simulated</th><th>Error</th><th>Speed error (RMS)</th></tr></thead><tbody>'+[...V.left_out,...V.test_2025].map(r=>`<tr><td>${NAMES[r.circuit]} ${r.year}</td><td>${r.driver}</td><td>${clock(r.real)}</td><td>${clock(r.sim)}</td><td>${sign(r.error_pct,2)} %</td><td>${r.speed_rmse_kmh.toFixed(1)} km/h</td></tr>`).join('')+'</tbody>';
+ $('steps').innerHTML=[['Straights give power and drag',`At full throttle the engine pushes and the air pushes back. Fitting that balance to every straight gives ${(c.power/1e3).toFixed(0)} kW at the road, an average drag area of ${c.cda.toFixed(2)} m², and ${(c.drs*100).toFixed(0)} % less drag with DRS open.`,'m·a = P/v − ½ρ·CdA·v² − rolling − slope'],
+ ['Corners give grip and downforce',`At the slowest point of a corner all the grip points sideways. Slow corners fix tyre grip (${c.mu.toFixed(2)}). Fast corners fix downforce, because air load grows with speed squared.`,'m·v²/R = μ·(m·g + ½ρ·ClA·v²)'],
+ ['Three passes give the lap','First, the top speed each corner allows. Then forward around the lap, accelerating with the grip left over. Then backward, braking as late as possible. The lowest of the three is the lap.','v = min(corner, forward, backward)'],
+ ['Two numbers describe the driver',`Whole laps are used only to fit how much grip goes into acceleration (${(c.traction*100).toFixed(0)} %, since only the rear wheels drive) and into braking (${(c.braking*100).toFixed(0)} %).`,'(side force)² + (drive or brake)² ≤ grip²']].map(([h,t,e])=>`<div><h3>${h}</h3><p>${t}</p><div class="eq">${e}</div></div>`).join('');
+ choose(s);ro.observe($('speed'));ro.observe($('map'))}).catch(e=>{$('blind').textContent='The lap data did not load. Reload the page to try again.';console.error(e)});
+}
+</script></body></html>

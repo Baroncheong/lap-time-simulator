@@ -1,0 +1,6 @@
+__pycache__/
+*.nbi
+*.nbc
+*.egg-info/
+.pytest_cache/
+raw/

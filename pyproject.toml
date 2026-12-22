@@ -1,0 +1,14 @@
+[project]
+name = "lap-time-simulator"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "numba"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["lapsim"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

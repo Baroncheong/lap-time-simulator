@@ -1,0 +1,557 @@
+{
+ "car": {
+  "traction": 0.40464904771879034,
+  "braking": 0.8845832848960792,
+  "power": 578211.1614913773,
+  "mu": 1.6319664120616098,
+  "cla": 10.104933261926554,
+  "cda": 1.2417847872842047,
+  "drs": 0.2450441550270267
+ },
+ "drag_areas": {
+  "Sakhir 2024": [
+   1.29,
+   0.95
+  ],
+  "Suzuka 2024": [
+   1.27,
+   0.99
+  ],
+  "Shanghai 2024": [
+   1.19,
+   0.9
+  ],
+  "Montreal 2024": [
+   1.13,
+   0.89
+  ],
+  "Spielberg 2024": [
+   1.24,
+   0.87
+  ],
+  "Silverstone 2024": [
+   1.19,
+   0.94
+  ],
+  "Budapest 2024": [
+   1.47,
+   1.11
+  ],
+  "Zandvoort 2024": [
+   1.37,
+   0.86
+  ],
+  "Monza 2024": [
+   0.98,
+   0.82
+  ],
+  "Austin 2024": [
+   1.35,
+   0.98
+  ],
+  "MexicoCity 2024": [
+   1.18,
+   0.95
+  ]
+ },
+ "left_out": [
+  {
+   "circuit": "Sakhir",
+   "year": 2024,
+   "driver": "LEC",
+   "real": 89.165,
+   "sim": 86.649,
+   "error_pct": -2.822,
+   "speed_rmse_kmh": 12.99,
+   "speed_corr": 0.9769,
+   "baseline_pct": -3.41
+  },
+  {
+   "circuit": "Suzuka",
+   "year": 2024,
+   "driver": "VER",
+   "real": 88.197,
+   "sim": 84.719,
+   "error_pct": -3.943,
+   "speed_rmse_kmh": 18.6,
+   "speed_corr": 0.948,
+   "baseline_pct": 5.68
+  },
+  {
+   "circuit": "Shanghai",
+   "year": 2024,
+   "driver": "VER",
+   "real": 93.66,
+   "sim": 90.692,
+   "error_pct": -3.169,
+   "speed_rmse_kmh": 15.89,
+   "speed_corr": 0.9748,
+   "baseline_pct": -8.82
+  },
+  {
+   "circuit": "Montreal",
+   "year": 2024,
+   "driver": "RUS",
+   "real": 71.742,
+   "sim": 73.515,
+   "error_pct": 2.471,
+   "speed_rmse_kmh": 11.12,
+   "speed_corr": 0.9887,
+   "baseline_pct": -3.39
+  },
+  {
+   "circuit": "Spielberg",
+   "year": 2024,
+   "driver": "VER",
+   "real": 64.314,
+   "sim": 66.186,
+   "error_pct": 2.91,
+   "speed_rmse_kmh": 10.93,
+   "speed_corr": 0.9873,
+   "baseline_pct": 8.32
+  },
+  {
+   "circuit": "Silverstone",
+   "year": 2024,
+   "driver": "RUS",
+   "real": 85.819,
+   "sim": 85.122,
+   "error_pct": -0.812,
+   "speed_rmse_kmh": 10.05,
+   "speed_corr": 0.984,
+   "baseline_pct": 10.05
+  },
+  {
+   "circuit": "Budapest",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 75.227,
+   "sim": 74.167,
+   "error_pct": -1.409,
+   "speed_rmse_kmh": 10.33,
+   "speed_corr": 0.9866,
+   "baseline_pct": -8.13
+  },
+  {
+   "circuit": "Zandvoort",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 69.673,
+   "sim": 71.107,
+   "error_pct": 2.058,
+   "speed_rmse_kmh": 15.18,
+   "speed_corr": 0.971,
+   "baseline_pct": -1.94
+  },
+  {
+   "circuit": "Monza",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 79.327,
+   "sim": 81.108,
+   "error_pct": 2.246,
+   "speed_rmse_kmh": 16.11,
+   "speed_corr": 0.9737,
+   "baseline_pct": 19.2
+  },
+  {
+   "circuit": "Austin",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 92.33,
+   "sim": 91.566,
+   "error_pct": -0.827,
+   "speed_rmse_kmh": 13.06,
+   "speed_corr": 0.9788,
+   "baseline_pct": -5.94
+  },
+  {
+   "circuit": "MexicoCity",
+   "year": 2024,
+   "driver": "SAI",
+   "real": 75.946,
+   "sim": 77.241,
+   "error_pct": 1.705,
+   "speed_rmse_kmh": 9.15,
+   "speed_corr": 0.9944,
+   "baseline_pct": -10.82
+  }
+ ],
+ "left_out_summary": {
+  "n": 11,
+  "mean_abs": 2.22,
+  "bias": -0.14,
+  "worst": 3.94
+ },
+ "baseline_summary": {
+  "n": 11,
+  "mean_abs": 7.79,
+  "bias": 0.07,
+  "worst": 19.2
+ },
+ "fitted": [
+  {
+   "circuit": "Sakhir",
+   "year": 2024,
+   "driver": "LEC",
+   "real": 89.165,
+   "sim": 86.84,
+   "error_pct": -2.607,
+   "speed_rmse_kmh": 12.39,
+   "speed_corr": 0.9788
+  },
+  {
+   "circuit": "Suzuka",
+   "year": 2024,
+   "driver": "VER",
+   "real": 88.197,
+   "sim": 84.931,
+   "error_pct": -3.703,
+   "speed_rmse_kmh": 17.83,
+   "speed_corr": 0.9524
+  },
+  {
+   "circuit": "Shanghai",
+   "year": 2024,
+   "driver": "VER",
+   "real": 93.66,
+   "sim": 91.111,
+   "error_pct": -2.722,
+   "speed_rmse_kmh": 15.93,
+   "speed_corr": 0.9741
+  },
+  {
+   "circuit": "Montreal",
+   "year": 2024,
+   "driver": "RUS",
+   "real": 71.742,
+   "sim": 73.271,
+   "error_pct": 2.131,
+   "speed_rmse_kmh": 10.38,
+   "speed_corr": 0.99
+  },
+  {
+   "circuit": "Spielberg",
+   "year": 2024,
+   "driver": "VER",
+   "real": 64.314,
+   "sim": 65.95,
+   "error_pct": 2.544,
+   "speed_rmse_kmh": 10.29,
+   "speed_corr": 0.9877
+  },
+  {
+   "circuit": "Silverstone",
+   "year": 2024,
+   "driver": "RUS",
+   "real": 85.819,
+   "sim": 85.109,
+   "error_pct": -0.827,
+   "speed_rmse_kmh": 9.98,
+   "speed_corr": 0.9842
+  },
+  {
+   "circuit": "Budapest",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 75.227,
+   "sim": 74.459,
+   "error_pct": -1.021,
+   "speed_rmse_kmh": 9.46,
+   "speed_corr": 0.9886
+  },
+  {
+   "circuit": "Zandvoort",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 69.673,
+   "sim": 71.021,
+   "error_pct": 1.934,
+   "speed_rmse_kmh": 15.09,
+   "speed_corr": 0.9711
+  },
+  {
+   "circuit": "Monza",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 79.327,
+   "sim": 80.916,
+   "error_pct": 2.003,
+   "speed_rmse_kmh": 15.09,
+   "speed_corr": 0.9759
+  },
+  {
+   "circuit": "Austin",
+   "year": 2024,
+   "driver": "NOR",
+   "real": 92.33,
+   "sim": 91.686,
+   "error_pct": -0.697,
+   "speed_rmse_kmh": 12.65,
+   "speed_corr": 0.9804
+  },
+  {
+   "circuit": "MexicoCity",
+   "year": 2024,
+   "driver": "SAI",
+   "real": 75.946,
+   "sim": 77.283,
+   "error_pct": 1.76,
+   "speed_rmse_kmh": 9.01,
+   "speed_corr": 0.9944
+  }
+ ],
+ "fitted_summary": {
+  "n": 11,
+  "mean_abs": 2.0,
+  "bias": -0.11,
+  "worst": 3.7
+ },
+ "test_2025": [
+  {
+   "circuit": "Sakhir",
+   "year": 2025,
+   "driver": "PIA",
+   "real": 89.841,
+   "sim": 87.312,
+   "error_pct": -2.814,
+   "speed_rmse_kmh": 12.33,
+   "speed_corr": 0.9804,
+   "new_circuit": false,
+   "repeat_2024_pct": -0.75,
+   "corrected_pct": -0.21
+  },
+  {
+   "circuit": "Suzuka",
+   "year": 2025,
+   "driver": "VER",
+   "real": 86.983,
+   "sim": 84.954,
+   "error_pct": -2.332,
+   "speed_rmse_kmh": 16.83,
+   "speed_corr": 0.9488,
+   "new_circuit": false,
+   "repeat_2024_pct": 1.4,
+   "corrected_pct": 1.42
+  },
+  {
+   "circuit": "Shanghai",
+   "year": 2025,
+   "driver": "PIA",
+   "real": 90.641,
+   "sim": 91.157,
+   "error_pct": 0.569,
+   "speed_rmse_kmh": 13.33,
+   "speed_corr": 0.9809,
+   "new_circuit": false,
+   "repeat_2024_pct": 3.33,
+   "corrected_pct": 3.38
+  },
+  {
+   "circuit": "Montreal",
+   "year": 2025,
+   "driver": "RUS",
+   "real": 70.899,
+   "sim": 73.244,
+   "error_pct": 3.307,
+   "speed_rmse_kmh": 11.79,
+   "speed_corr": 0.9901,
+   "new_circuit": false,
+   "repeat_2024_pct": 1.19,
+   "corrected_pct": 1.15
+  },
+  {
+   "circuit": "Spielberg",
+   "year": 2025,
+   "driver": "NOR",
+   "real": 63.971,
+   "sim": 65.872,
+   "error_pct": 2.972,
+   "speed_rmse_kmh": 10.52,
+   "speed_corr": 0.9879,
+   "new_circuit": false,
+   "repeat_2024_pct": 0.54,
+   "corrected_pct": 0.42
+  },
+  {
+   "circuit": "Silverstone",
+   "year": 2025,
+   "driver": "VER",
+   "real": 84.892,
+   "sim": 85.218,
+   "error_pct": 0.384,
+   "speed_rmse_kmh": 12.13,
+   "speed_corr": 0.9827,
+   "new_circuit": false,
+   "repeat_2024_pct": 1.09,
+   "corrected_pct": 1.22
+  },
+  {
+   "circuit": "Budapest",
+   "year": 2025,
+   "driver": "NOR",
+   "real": 74.89,
+   "sim": 74.739,
+   "error_pct": -0.202,
+   "speed_rmse_kmh": 9.3,
+   "speed_corr": 0.9877,
+   "new_circuit": false,
+   "repeat_2024_pct": 0.45,
+   "corrected_pct": 0.83
+  },
+  {
+   "circuit": "Spa",
+   "year": 2025,
+   "driver": "NOR",
+   "real": 100.562,
+   "sim": 103.111,
+   "error_pct": 2.534,
+   "speed_rmse_kmh": 12.01,
+   "speed_corr": 0.986,
+   "new_circuit": true
+  },
+  {
+   "circuit": "Zandvoort",
+   "year": 2025,
+   "driver": "PIA",
+   "real": 68.662,
+   "sim": 70.873,
+   "error_pct": 3.221,
+   "speed_rmse_kmh": 17.18,
+   "speed_corr": 0.9639,
+   "new_circuit": false,
+   "repeat_2024_pct": 1.47,
+   "corrected_pct": 1.26
+  },
+  {
+   "circuit": "Monza",
+   "year": 2025,
+   "driver": "VER",
+   "real": 78.792,
+   "sim": 80.975,
+   "error_pct": 2.77,
+   "speed_rmse_kmh": 17.77,
+   "speed_corr": 0.9706,
+   "new_circuit": false,
+   "repeat_2024_pct": 0.68,
+   "corrected_pct": 0.75
+  },
+  {
+   "circuit": "Austin",
+   "year": 2025,
+   "driver": "VER",
+   "real": 92.51,
+   "sim": 92.096,
+   "error_pct": -0.447,
+   "speed_rmse_kmh": 12.91,
+   "speed_corr": 0.9799,
+   "new_circuit": false,
+   "repeat_2024_pct": -0.19,
+   "corrected_pct": 0.25
+  },
+  {
+   "circuit": "MexicoCity",
+   "year": 2025,
+   "driver": "NOR",
+   "real": 75.586,
+   "sim": 77.53,
+   "error_pct": 2.572,
+   "speed_rmse_kmh": 10.52,
+   "speed_corr": 0.9929,
+   "new_circuit": false,
+   "repeat_2024_pct": 0.48,
+   "corrected_pct": 0.8
+  },
+  {
+   "circuit": "SaoPaulo",
+   "year": 2025,
+   "driver": "NOR",
+   "real": 69.511,
+   "sim": 68.244,
+   "error_pct": -1.823,
+   "speed_rmse_kmh": 11.99,
+   "speed_corr": 0.9853,
+   "new_circuit": true
+  }
+ ],
+ "test_2025_summary": {
+  "n": 13,
+  "mean_abs": 2.0,
+  "bias": 0.82,
+  "worst": 3.31
+ },
+ "test_2025_new_circuits": {
+  "n": 2,
+  "mean_abs": 2.18,
+  "bias": 0.36,
+  "worst": 2.53
+ },
+ "repeat_2024_summary": {
+  "n": 11,
+  "mean_abs": 1.05,
+  "bias": 0.88,
+  "worst": 3.33
+ },
+ "corrected_2025_summary": {
+  "n": 11,
+  "mean_abs": 1.06,
+  "bias": 1.02,
+  "worst": 3.38
+ },
+ "excluded": [
+  {
+   "circuit": "Melbourne",
+   "year": 2024,
+   "reason": "circuit rebuilt since survey (15 m mismatch)"
+  },
+  {
+   "circuit": "Catalunya",
+   "year": 2024,
+   "reason": "circuit rebuilt since survey (19 m mismatch)"
+  },
+  {
+   "circuit": "Spa",
+   "year": 2024,
+   "reason": "wet"
+  },
+  {
+   "circuit": "SaoPaulo",
+   "year": 2024,
+   "reason": "wet"
+  },
+  {
+   "circuit": "YasMarina",
+   "year": 2024,
+   "reason": "circuit rebuilt since survey (18 m mismatch)"
+  },
+  {
+   "circuit": "Melbourne",
+   "year": 2025,
+   "reason": "circuit rebuilt since survey (16 m mismatch)"
+  },
+  {
+   "circuit": "Catalunya",
+   "year": 2025,
+   "reason": "circuit rebuilt since survey (14 m mismatch)"
+  },
+  {
+   "circuit": "YasMarina",
+   "year": 2025,
+   "reason": "circuit rebuilt since survey (20 m mismatch)"
+  }
+ ],
+ "sensitivity_silverstone_s": {
+  "mass +10 kg": 0.302,
+  "power +1 %": -0.176,
+  "drag +5 %": 0.486,
+  "downforce +5 %": -0.585,
+  "tyre grip +1 %": -0.309,
+  "no DRS": 0.655
+ },
+ "grid_silverstone_s": {
+  "1.0": 84.918,
+  "2.0": 84.982,
+  "4.0": 85.109,
+  "8.0": 85.39
+ }
+}
